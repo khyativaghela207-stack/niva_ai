@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Accessible Table</title>
+<style>
+table {
+    width: 70%;
+    border-collapse: collapse;
+}
+th, td {
+    border: 1px solid black;
+    padding: 12px;
+    text-align: center;
+}
+thead {
+    background-color: orange;
+}
+tbody {
+    background-color: lightyellow;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Student Information</h2>
+
+<table>
+<caption>Student Details</caption>
+
+<thead>
+<tr>
+    <th scope="col">Roll No</th>
+    <th scope="col">Name</th>
+    <th scope="col">City</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+    <th scope="row">1</th>
+    <td>Rahul</td>
+    <td>Bhavnagar</td>
+</tr>
+
+<tr>
+    <th scope="row">2</th>
+    <td>Priya</td>
+    <td>Rajkot</td>
+</tr>
+
+<tr>
+    <th scope="row">3</th>
+    <td>Amit</td>
+    <td>Surat</td>
+</tr>
+</tbody>
+</table>
+
+</body>
+</html>

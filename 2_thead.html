@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Two Page Table</title>
+
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 10px;
+            text-align: center;
+        }
+
+        thead {
+            background-color: orange;
+        }
+
+        @media print {
+            thead {
+                display: table-header-group;
+            }
+
+            .page2 {
+                break-before: page;
+            }
+        }
+    </style>
+</head>
+
+<body bgcolor="lightyellow">
+
+<h2 align="center">Student Information</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Roll No</th>
+            <th>Name</th>
+            <th>City</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr><td>1</td><td>Rahul</td><td>Bhavnagar</td></tr>
+        <tr><td>2</td><td>Priya</td><td>Rajkot</td></tr>
+        <tr><td>3</td><td>Amit</td><td>Surat</td></tr>
+        <tr><td>4</td><td>Neha</td><td>Ahmedabad</td></tr>
+        <tr><td>5</td><td>Ravi</td><td>Vadodara</td></tr>
+    </tbody>
+</table>
+
+<div class="page2"></div>
+
+<table>
+    <thead>
+        <tr>
+            <th>Roll No</th>
+            <th>Name</th>
+            <th>City</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr><td>6</td><td>Jay</td><td>Rajkot</td></tr>
+        <tr><td>7</td><td>Riya</td><td>Surat</td></tr>
+        <tr><td>8</td><td>Meet</td><td>Bhavnagar</td></tr>
+        <tr><td>9</td><td>Diya</td><td>Ahmedabad</td></tr>
+        <tr><td>10</td><td>Krish</td><td>Vadodara</td></tr>
+    </tbody>
+</table>
+
+</body>
+</html>
