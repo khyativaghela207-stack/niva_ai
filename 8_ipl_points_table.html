@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TATA IPL 2026 — Official Standings & Playoff Tracker</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Chakra Petch (for broadcast numbers/headers) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for crisp sports & UI icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Chakra Petch', 'sans-serif'],
+                    },
+                    colors: {
+                        ipl: {
+                            navy: '#0b132b',
+                            royal: '#1c2541',
+                            gold: '#f59e0b',
+                            cyan: '#00b4d8'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom scrollbar for sleek table horizontal scroll on mobile */
+        ::-webkit-scrollbar {
+            height: 6px;
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.2);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(100, 116, 139, 0.4);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(100, 116, 139, 0.7);
+        }
+
+        /* Subtle broadcast row transition */
+        .team-row {
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+        .team-row:hover {
+            transform: translateX(3px);
+        }
+
+        /* Glassmorphism banner pattern */
+        .broadcast-banner {
+            background-image: radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.18) 0%, transparent 45%),
+                              radial-gradient(circle at 15% 80%, rgba(245, 158, 11, 0.15) 0%, transparent 45%);
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-900 dark:bg-[#070b14] dark:text-slate-100 min-h-screen transition-colors duration-300 antialiased selection:bg-amber-500 selection:text-white">
+
+    <!-- Top Broadcast Ticker / Header -->
+    <header class="sticky top-0 z-30 backdrop-blur-md bg-white/90 dark:bg-[#0b1120]/90 border-b border-slate-200 dark:border-slate-800/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <!-- Brand Logo -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-700 via-indigo-800 to-slate-900 flex items-center justify-center text-white shadow-lg border border-blue-400/30">
+                    <i class="fa-solid fa-trophy text-amber-400 text-lg"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="font-display font-bold text-lg sm:text-xl tracking-wide uppercase bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-white dark:to-slate-300 bg-clip-text text-transparent">
+                            TATA IPL 2026
+                        </h1>
+                        <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1.5 animate-pulse"></span> Live Standings
+                        </span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden xs:block">League Stage • Top 4 Qualify for Playoffs</p>
+                </div>
+            </div>
+
+            <!-- Action Controls -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button id="openSimulatorBtn" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 shadow-md shadow-blue-600/20 transition-all active:scale-95">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>Simulate Match</span>
+                </button>
+
+                <button id="resetTableBtn" title="Reset to Default Standings" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-all active:scale-95">
+                    <i class="fa-solid fa-rotate-left text-sm"></i>
+                </button>
+
+                <button id="themeToggleBtn" title="Toggle Dark/Light Theme" class="p-2.5 rounded-xl text-slate-600 dark:text-amber-400 bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-all active:scale-95">
+                    <i id="themeIcon" class="fa-solid fa-sun text-sm"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+        <!-- Broadcast Hero / Quick Stats Strip -->
+        <section class="broadcast-banner relative overflow-hidden rounded-2xl bg-gradient-to-r from-slate-900 via-[#0f172a] to-indigo-950 text-white p-5 sm:p-6 shadow-xl border border-slate-800">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-amber-400 mb-1">
+                        Official Tournament Tracker
+                    </span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight">
+                        Points Table & NRR Calculator
+                    </h2>
+                    <p class="text-slate-300 text-xs sm:text-sm mt-1 max-w-2xl">
+                        Track playoff qualification scenarios in real time. Simulate upcoming match scores to automatically recalculate Net Run Rate (NRR), points, and table positions.
+                    </p>
+                </div>
+
+                <!-- Summary Pills -->
+                <div class="grid grid-cols-3 gap-2.5 sm:gap-3 shrink-0">
+                    <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl px-3.5 py-2.5 text-center">
+                        <div class="text-[10px] uppercase tracking-wider text-slate-400">Matches</div>
+                        <div id="statTotalMatches" class="font-display text-lg sm:text-xl font-bold text-white mt-0.5">56 / 70</div>
+                    </div>
+                    <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl px-3.5 py-2.5 text-center">
+                        <div class="text-[10px] uppercase tracking-wider text-slate-400">Table Leader</div>
+                        <div id="statLeader" class="font-display text-lg sm:text-xl font-bold text-amber-400 mt-0.5">KKR</div>
+                    </div>
+                    <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl px-3.5 py-2.5 text-center">
+                        <div class="text-[10px] uppercase tracking-wider text-slate-400">Top 4 Cutoff</div>
+                        <div id="statCutoff" class="font-display text-lg sm:text-xl font-bold text-emerald-400 mt-0.5">14 Pts</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Toast / Notification Banner (Replaces alert) -->
+        <div id="toastBanner" class="hidden transform transition-all duration-300 rounded-xl px-4 py-3 text-sm font-medium flex items-center justify-between shadow-lg border">
+            <div class="flex items-center gap-2.5">
+                <i id="toastIcon" class="fa-solid fa-circle-check"></i>
+                <span id="toastMessage">Standings updated!</span>
+            </div>
+            <button onclick="hideToast()" class="opacity-70 hover:opacity-100 p-1">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Filter, Search & Sort Controls -->
+        <section class="bg-white dark:bg-[#0f1626] rounded-2xl p-4 shadow-sm border border-slate-200/80 dark:border-slate-800/80 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+            <!-- Search Input -->
+            <div class="relative flex-1 max-w-md">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search franchise (e.g., CSK, Mumbai, Royal...)"
+                    class="w-full pl-10 pr-9 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700/80 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition-all"
+                >
+                <button id="clearSearchBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                    <i class="fa-solid fa-circle-xmark text-sm"></i>
+                </button>
+            </div>
+
+            <!-- Filter Pills & Sort Dropdown -->
+            <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                <!-- Qualification Filter Tabs -->
+                <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                    <button data-filter="all" class="filter-btn active px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-slate-800 text-blue-600 dark:text-white shadow-sm">
+                        All Teams (10)
+                    </button>
+                    <button data-filter="top4" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+                        <i class="fa-solid fa-shield-halved text-emerald-500 mr-1"></i>Playoff Zone (Top 4)
+                    </button>
+                    <button data-filter="contenders" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+                        Mid-Table Hunt
+                    </button>
+                </div>
+
+                <!-- Sort Selector -->
+                <div class="flex items-center gap-2 ml-auto sm:ml-0">
+                    <label for="sortSelect" class="text-xs font-medium text-slate-500 dark:text-slate-400 hidden sm:inline">Sort by:</label>
+                    <select id="sortSelect" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 focus:outline-none focus:ring-2 focus:ring-blue-500/50 cursor-pointer">
+                        <option value="default">Official Rank (Pts → NRR)</option>
+                        <option value="nrr">Highest Net Run Rate (NRR)</option>
+                        <option value="wins">Most Wins (W)</option>
+                        <option value="matches">Matches Played (M)</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Standings Table Card -->
+        <section class="bg-white dark:bg-[#0f1626] rounded-2xl shadow-md border border-slate-200/80 dark:border-slate-800/80 overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse min-w-[780px]">
+                    <thead>
+                        <tr class="bg-slate-50/90 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                            <th class="py-3.5 pl-4 pr-2 w-14 text-center">Pos</th>
+                            <th class="py-3.5 px-3">Team</th>
+                            <th class="py-3.5 px-2.5 text-center cursor-pointer hover:text-blue-500 transition-colors" onclick="setSort('matches')" title="Matches Played">M</th>
+                            <th class="py-3.5 px-2.5 text-center cursor-pointer hover:text-blue-500 transition-colors" onclick="setSort('wins')" title="Matches Won">W</th>
+                            <th class="py-3.5 px-2.5 text-center" title="Matches Lost">L</th>
+                            <th class="py-3.5 px-2.5 text-center" title="No Result">NR</th>
+                            <th class="py-3.5 px-3 text-right cursor-pointer hover:text-blue-500 transition-colors" onclick="setSort('nrr')" title="Net Run Rate">NRR</th>
+                            <th class="py-3.5 px-3 text-center cursor-pointer hover:text-blue-500 transition-colors" onclick="setSort('default')" title="Total Points">Pts</th>
+                            <th class="py-3.5 pl-3 pr-4 text-center">Last 5 Form</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pointsTableBody" class="divide-y divide-slate-100 dark:divide-slate-800/70 text-sm">
+                        <!-- Dynamically Populated via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Empty Search Fallback -->
+            <div id="emptyState" class="hidden py-12 px-4 text-center">
+                <div class="w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center mx-auto mb-3 text-slate-400">
+                    <i class="fa-solid fa-cricket-bat-ball text-xl"></i>
+                </div>
+                <h3 class="text-base font-semibold">No franchises found</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Try clearing your search or switching the qualification filter.</p>
+            </div>
+
+            <!-- Table Footer Legend -->
+            <div class="bg-slate-50/80 dark:bg-slate-900/60 px-4 py-3.5 border-t border-slate-200/80 dark:border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+                <div class="flex flex-wrap items-center gap-4">
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span>
+                        <span>Top 4: Playoff Qualification Spot</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">Q</span>
+                        <span>Qualified for Playoffs</span>
+                    </span>
+                </div>
+                <div class="text-[11px]">
+                    <strong>Win:</strong> 2 Pts &nbsp;•&nbsp; <strong>NR/Tie:</strong> 1 Pt &nbsp;•&nbsp; <strong>Loss:</strong> 0 Pts
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Simulated Matches Log (Appears when matches are simulated) -->
+        <section id="recentMatchesSection" class="hidden bg-white dark:bg-[#0f1626] rounded-2xl p-5 shadow-sm border border-slate-200/80 dark:border-slate-800/80">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="font-display font-bold text-base uppercase tracking-wide flex items-center gap-2">
+                    <i class="fa-solid fa-bolt text-amber-500"></i> Simulated Match Log
+                </h3>
+                <span id="simCountBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400">0 Matches Added</span>
+            </div>
+            <div id="recentMatchesList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                <!-- Dynamic match cards -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Match Result Simulator Modal -->
+    <div id="simulatorModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm transition-opacity">
+        <div class="bg-white dark:bg-[#11192c] w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700/80 overflow-hidden transform transition-all">
+            <!-- Modal Header -->
+            <div class="px-6 py-4 bg-gradient-to-r from-blue-700 to-indigo-800 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-baseball-bat-ball text-amber-400"></i>
+                    <h3 class="font-display font-bold text-lg tracking-wide uppercase">Simulate Match Result</h3>
+                </div>
+                <button id="closeModalBtn" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Modal Form -->
+            <form id="simulateForm" class="p-6 space-y-5">
+                <!-- Team Selection -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Team A (Batting 1st)</label>
+                        <select id="teamASelect" class="w-full px-3 py-2.5 rounded-xl text-sm font-semibold bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-blue-500 focus:outline-none"></select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Team B (Chasing)</label>
+                        <select id="teamBSelect" class="w-full px-3 py-2.5 rounded-xl text-sm font-semibold bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-blue-500 focus:outline-none"></select>
+                    </div>
+                </div>
+
+                <!-- Match Type Toggle -->
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Match Outcome Type</label>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="outcomeType" value="completed" checked class="peer sr-only">
+                            <div class="px-3 py-2.5 rounded-xl text-xs font-semibold text-center border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 peer-checked:bg-blue-600 peer-checked:text-white peer-checked:border-blue-600 transition-all">
+                                Completed Match (NRR Impact)
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="outcomeType" value="nr" class="peer sr-only">
+                            <div class="px-3 py-2.5 rounded-xl text-xs font-semibold text-center border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 peer-checked:bg-amber-600 peer-checked:text-white peer-checked:border-amber-600 transition-all">
+                                No Result / Washout (1 Pt Each)
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Innings Score Inputs (Hidden if No Result) -->
+                <div id="inningsInputsContainer" class="space-y-4 pt-1">
+                    <!-- Team A Score -->
+                    <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span id="teamALabel" class="text-xs font-bold text-blue-600 dark:text-blue-400">Team A Innings</span>
+                            <label class="inline-flex items-center gap-1.5 text-[11px] text-slate-500 cursor-pointer">
+                                <input type="checkbox" id="teamAAllOut" class="rounded text-blue-600 focus:ring-0">
+                                <span>All Out (Counts as 20.0 ov)</span>
+                            </label>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-[11px] text-slate-500 mb-1">Runs Scored</label>
+                                <input type="number" id="teamARuns" min="0" max="350" value="196" required class="w-full px-3 py-2 rounded-lg text-sm font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-slate-500 mb-1">Overs Faced (e.g. 20.0)</label>
+                                <input type="number" id="teamAOvers" min="0.1" max="20.0" step="0.1" value="20.0" required class="w-full px-3 py-2 rounded-lg text-sm font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Team B Score -->
+                    <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span id="teamBLabel" class="text-xs font-bold text-indigo-600 dark:text-indigo-400">Team B Innings</span>
+                            <label class="inline-flex items-center gap-1.5 text-[11px] text-slate-500 cursor-pointer">
+                                <input type="checkbox" id="teamBAllOut" class="rounded text-blue-600 focus:ring-0">
+                                <span>All Out (Counts as 20.0 ov)</span>
+                            </label>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-[11px] text-slate-500 mb-1">Runs Scored</label>
+                                <input type="number" id="teamBRuns" min="0" max="350" value="182" required class="w-full px-3 py-2 rounded-lg text-sm font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-slate-500 mb-1">Overs Faced (e.g. 19.2)</label>
+                                <input type="number" id="teamBOvers" min="0.1" max="20.0" step="0.1" value="20.0" required class="w-full px-3 py-2 rounded-lg text-sm font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Validation Error Inline -->
+                <div id="modalError" class="hidden text-xs font-medium text-rose-500 bg-rose-500/10 border border-rose-500/30 rounded-lg px-3 py-2"></div>
+
+                <!-- Submit Buttons -->
+                <div class="flex items-center justify-end gap-3 pt-2">
+                    <button type="button" id="cancelModalBtn" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 shadow-lg shadow-emerald-600/20 transition-all active:scale-95">
+                        Update Standings
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * Official 10 IPL Franchises Data with realistic mid-to-late season stats,
+         * cumulative runs/overs for accurate ICC Net Run Rate (NRR) recalculation,
+         * and custom SVG emblem metadata.
+         */
+        const INITIAL_TEAMS = [
+            {
+                id: 'KKR',
+                name: 'Kolkata Knight Riders',
+                shortName: 'KKR',
+                primaryColor: '#3A225D',
+                secondaryColor: '#F7D54E',
+                icon: 'fa-crown',
+                matches: 11,
+                wins: 8,
+                losses: 3,
+                nr: 0,
+                runsFor: 2145,
+                oversFor: 211.5, // true decimal overs
+                runsAgainst: 1850,
+                oversAgainst: 216.0,
+                form: ['W', 'W', 'L', 'W', 'W']
+            },
+            {
+                id: 'RR',
+                name: 'Rajasthan Royals',
+                shortName: 'RR',
+                primaryColor: '#EA1A85',
+                secondaryColor: '#254AA5',
+                icon: 'fa-chess-rook',
+                matches: 11,
+                wins: 8,
+                losses: 3,
+                nr: 0,
+                runsFor: 2060,
+                oversFor: 214.0,
+                runsAgainst: 1965,
+                oversAgainst: 215.5,
+                form: ['W', 'L', 'W', 'W', 'L']
+            },
+            {
+                id: 'SRH',
+                name: 'Sunrisers Hyderabad',
+                shortName: 'SRH',
+                primaryColor: '#FF822A',
+                secondaryColor: '#000000',
+                icon: 'fa-sun',
+                matches: 12,
+                wins: 7,
+                losses: 5,
+                nr: 0,
+                runsFor: 2390,
+                oversFor: 232.0,
+                runsAgainst: 2295,
+                oversAgainst: 231.5,
+                form: ['L', 'W', 'L', 'W', 'W']
+            },
+            {
+                id: 'CSK',
+                name: 'Chennai Super Kings',
+                shortName: 'CSK',
+                primaryColor: '#F9CD05',
+                secondaryColor: '#0055A5',
+                icon: 'fa-shield-cat',
+                matches: 11,
+                wins: 6,
+                losses: 5,
+                nr: 0,
+                runsFor: 2040,
+                oversFor: 213.0,
+                runsAgainst: 1945,
+                oversAgainst: 218.0,
+                form: ['L', 'W', 'L', 'W', 'W']
+            },
+            {
+                id: 'DC',
+                name: 'Delhi Capitals',
+                shortName: 'DC',
+                primaryColor: '#0078BC',
+                secondaryColor: '#EF1B23',
+                icon: 'fa-bolt',
+                matches: 12,
+                wins: 6,
+                losses: 6,
+                nr: 0,
+                runsFor: 2195,
+                oversFor: 234.0,
+                runsAgainst: 2265,
+                oversAgainst: 233.5,
+                form: ['W', 'W', 'L', 'W', 'L']
+            },
+            {
+                id: 'LSG',
+                name: 'Lucknow Super Giants',
+                shortName: 'LSG',
+                primaryColor: '#0057E2',
+                secondaryColor: '#F36F21',
+                icon: 'fa-feather-pointed',
+                matches: 11,
+                wins: 6,
+                losses: 5,
+                nr: 0,
+                runsFor: 1980,
+                oversFor: 216.0,
+                runsAgainst: 2060,
+                oversAgainst: 215.0,
+                form: ['W', 'W', 'L', 'L', 'L']
+            },
+            {
+                id: 'RCB',
+                name: 'Royal Challengers Bengaluru',
+                shortName: 'RCB',
+                primaryColor: '#EC1C24',
+                secondaryColor: '#2B2A29',
+                icon: 'fa-fire-flame-curved',
+                matches: 11,
+                wins: 5,
+                losses: 6,
+                nr: 0,
+                runsFor: 2110,
+                oversFor: 212.5,
+                runsAgainst: 2115,
+                oversAgainst: 213.5,
+                form: ['L', 'W', 'W', 'W', 'W']
+            },
+            {
+                id: 'GT',
+                name: 'Gujarat Titans',
+                shortName: 'GT',
+                primaryColor: '#1B2133',
+                secondaryColor: '#B89B5E',
+                icon: 'fa-gem',
+                matches: 11,
+                wins: 4,
+                losses: 7,
+                nr: 0,
+                runsFor: 1890,
+                oversFor: 215.0,
+                runsAgainst: 2150,
+                oversAgainst: 212.0,
+                form: ['L', 'W', 'L', 'L', 'L']
+            },
+            {
+                id: 'PBKS',
+                name: 'Punjab Kings',
+                shortName: 'PBKS',
+                primaryColor: '#ED1B24',
+                secondaryColor: '#DCDDDF',
+                icon: 'fa-shield-halved',
+                matches: 11,
+                wins: 4,
+                losses: 7,
+                nr: 0,
+                runsFor: 2015,
+                oversFor: 216.0,
+                runsAgainst: 2105,
+                oversAgainst: 215.5,
+                form: ['L', 'L', 'W', 'W', 'L']
+            },
+            {
+                id: 'MI',
+                name: 'Mumbai Indians',
+                shortName: 'MI',
+                primaryColor: '#004BA0',
+                secondaryColor: '#D1AB3E',
+                icon: 'fa-hurricane',
+                matches: 12,
+                wins: 4,
+                losses: 8,
+                nr: 0,
+                runsFor: 2180,
+                oversFor: 235.0,
+                runsAgainst: 2235,
+                oversAgainst: 234.0,
+                form: ['L', 'L', 'L', 'W', 'L']
+            }
+        ];
+
+        // Application State
+        let teams = [];
+        let simulatedMatches = [];
+        let currentFilter = 'all';
+        let currentSort = 'default';
+        let searchQuery = '';
+
+        // Deep clone helper
+        function cloneInitialTeams() {
+            return JSON.parse(JSON.stringify(INITIAL_TEAMS));
+        }
+
+        /**
+         * Convert cricket overs notation (e.g., 19.4 = 19 overs and 4 balls)
+         * into true mathematical overs (19 + 4/6 = 19.6667) for exact NRR calculation.
+         */
+        function cricketOversToDecimal(oversInput) {
+            const wholeOvers = Math.floor(oversInput);
+            const balls = Math.round((oversInput - wholeOvers) * 10);
+            if (balls > 5) return null; // Invalid cricket over (e.g., 18.7)
+            return wholeOvers + (balls / 6);
+        }
+
+        /**
+         * Calculate Points and Net Run Rate (NRR) for a team
+         * Formula: NRR = (Total Runs Scored / Total Overs Faced) - (Total Runs Conceded / Total Overs Bowled)
+         */
+        function computeTeamMetrics(team) {
+            const points = (team.wins * 2) + (team.nr * 1);
+            const runRateFor = team.oversFor > 0 ? (team.runsFor / team.oversFor) : 0;
+            const runRateAgainst = team.oversAgainst > 0 ? (team.runsAgainst / team.oversAgainst) : 0;
+            const nrr = runRateFor - runRateAgainst;
+            return {
+                ...team,
+                points,
+                nrr
+            };
+        }
+
+        /**
+         * Get teams sorted by official IPL tie-breaker rules (Points -> NRR -> Wins)
+         * to assign true rank (1 to 10) before any user custom sort/filter.
+         */
+        function getRankedTeams() {
+            const enriched = teams.map(computeTeamMetrics);
+            enriched.sort((a, b) => {
+                if (b.points !== a.points) return b.points - a.points;
+                if (Math.abs(b.nrr - a.nrr) > 0.0001) return b.nrr - a.nrr;
+                return b.wins - a.wins;
+            });
+
+            return enriched.map((team, idx) => ({
+                ...team,
+                rank: idx + 1
+            }));
+        }
+
+        /**
+         * Generate sleek franchise crest SVG badge
+         */
+        function renderTeamBadge(team) {
+            const textColor = team.id === 'CSK' ? '#0f172a' : '#ffffff';
+            return `
+                <div class="relative w-10 h-10 rounded-xl flex items-center justify-center shrink-0 shadow-md border border-white/20 overflow-hidden"
+                     style="background: linear-gradient(135deg, ${team.primaryColor} 0%, ${team.primaryColor}dd 65%, ${team.secondaryColor} 100%);">
+                    <i class="fa-solid ${team.icon} text-base drop-shadow" style="color: ${textColor};"></i>
+                </div>
+            `;
+        }
+
+        /**
+         * Render Last 5 Matches form pills (W, L, NR)
+         */
+        function renderFormPills(formArr) {
+            return formArr.slice(-5).map(result => {
+                if (result === 'W') {
+                    return `<span title="Win" class="w-6 h-6 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/40 font-bold text-[11px] inline-flex items-center justify-center">W</span>`;
+                } else if (result === 'L') {
+                    return `<span title="Loss" class="w-6 h-6 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/40 font-bold text-[11px] inline-flex items-center justify-center">L</span>`;
+                } else {
+                    return `<span title="No Result" class="w-6 h-6 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/40 font-bold text-[11px] inline-flex items-center justify-center">NR</span>`;
+                }
+            }).join('');
+        }
+
+        /**
+         * Render the Points Table & Update Broadcast Header Summary
+         */
+        function renderTable() {
+            const ranked = getRankedTeams();
+
+            // Update Top Broadcast Banner Stats
+            const totalMatchesPlayed = Math.round(ranked.reduce((acc, t) => acc + t.matches, 0) / 2);
+            document.getElementById('statTotalMatches').textContent = `${totalMatchesPlayed} / 70`;
+            document.getElementById('statLeader').textContent = ranked[0]?.shortName || '-';
+            document.getElementById('statCutoff').textContent = `${ranked[3]?.points ?? 0} Pts`;
+
+            // Apply Search Filter
+            let displayTeams = ranked.filter(t => {
+                const q = searchQuery.toLowerCase().trim();
+                if (!q) return true;
+                return t.name.toLowerCase().includes(q) || t.shortName.toLowerCase().includes(q);
+            });
+
+            // Apply Qualification Filter
+            if (currentFilter === 'top4') {
+                displayTeams = displayTeams.filter(t => t.rank <= 4);
+            } else if (currentFilter === 'contenders') {
+                displayTeams = displayTeams.filter(t => t.rank > 4 && t.rank <= 8);
+            }
+
+            // Apply Custom Sort
+            if (currentSort === 'nrr') {
+                displayTeams.sort((a, b) => b.nrr - a.nrr);
+            } else if (currentSort === 'wins') {
+                displayTeams.sort((a, b) => b.wins - a.wins || b.nrr - a.nrr);
+            } else if (currentSort === 'matches') {
+                displayTeams.sort((a, b) => b.matches - a.matches || b.points - a.points);
+            }
+
+            const tbody = document.getElementById('pointsTableBody');
+            const emptyState = document.getElementById('emptyState');
+
+            if (displayTeams.length === 0) {
+                tbody.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            tbody.innerHTML = displayTeams.map((team, index) => {
+                const isTop4 = team.rank <= 4;
+                const isPlayoffDivider = currentSort === 'default' && currentFilter === 'all' && searchQuery === '' && team.rank === 4;
+                const formattedNRR = (team.nrr >= 0 ? '+' : '') + team.nrr.toFixed(3);
+                const nrrColorClass = team.nrr > 0
+                    ? 'text-emerald-600 dark:text-emerald-400'
+                    : team.nrr < 0
+                        ? 'text-rose-600 dark:text-rose-400'
+                        : 'text-slate-500';
+
+                // Qualification badge for teams with >= 16 pts or Top 4
+                const qualBadge = team.points >= 16
+                    ? `<span class="ml-2 px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30" title="Clinched Playoff Berth">Q</span>`
+                    : isTop4
+                        ? `<span class="ml-2 hidden sm:inline-block px-1.5 py-0.5 rounded text-[10px] font-semibold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">TOP 4</span>`
+                        : '';
+
+                return `
+                    <tr class="team-row relative ${isTop4 ? 'bg-emerald-500/[0.03] dark:bg-emerald-500/[0.04]' : ''} hover:bg-slate-50 dark:hover:bg-slate-800/50 ${isPlayoffDivider ? 'border-b-2 border-b-emerald-500/60 dark:border-b-emerald-500/50' : ''}">
+                        <!-- Position -->
+                        <td class="py-3.5 pl-4 pr-2 text-center relative">
+                            ${isTop4 ? '<span class="absolute left-0 top-1 bottom-1 w-1 rounded-r bg-emerald-500"></span>' : ''}
+                            <span class="font-display font-bold text-base ${isTop4 ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-500 dark:text-slate-400'}">
+                                ${team.rank}
+                            </span>
+                        </td>
+
+                        <!-- Franchise Info -->
+                        <td class="py-3.5 px-3">
+                            <div class="flex items-center gap-3">
+                                ${renderTeamBadge(team)}
+                                <div>
+                                    <div class="font-bold text-slate-900 dark:text-white flex items-center">
+                                        <span class="hidden sm:inline">${team.name}</span>
+                                        <span class="sm:hidden font-display text-base">${team.shortName}</span>
+                                        ${qualBadge}
+                                    </div>
+                                    <div class="text-[11px] font-semibold text-slate-400 hidden sm:block tracking-wide">
+                                        ${team.shortName}
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+
+                        <!-- Matches -->
+                        <td class="py-3.5 px-2.5 text-center font-medium text-slate-600 dark:text-slate-300">
+                            ${team.matches}
+                        </td>
+
+                        <!-- Wins -->
+                        <td class="py-3.5 px-2.5 text-center font-bold text-slate-800 dark:text-slate-100">
+                            ${team.wins}
+                        </td>
+
+                        <!-- Losses -->
+                        <td class="py-3.5 px-2.5 text-center font-medium text-slate-600 dark:text-slate-300">
+                            ${team.losses}
+                        </td>
+
+                        <!-- No Result -->
+                        <td class="py-3.5 px-2.5 text-center font-medium text-slate-500 dark:text-slate-400">
+                            ${team.nr}
+                        </td>
+
+                        <!-- Net Run Rate -->
+                        <td class="py-3.5 px-3 text-right font-mono font-bold text-xs sm:text-sm ${nrrColorClass}">
+                            ${formattedNRR}
+                        </td>
+
+                        <!-- Points -->
+                        <td class="py-3.5 px-3 text-center">
+                            <span class="inline-flex items-center justify-center min-w-[2.25rem] px-2.5 py-1 rounded-lg font-display font-bold text-base ${isTop4 ? 'bg-blue-600 text-white shadow-sm shadow-blue-600/30' : 'bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white'}">
+                                ${team.points}
+                            </span>
+                        </td>
+
+                        <!-- Form -->
+                        <td class="py-3.5 pl-3 pr-4">
+                            <div class="flex items-center justify-center gap-1">
+                                ${renderFormPills(team.form)}
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        /**
+         * Render Simulated Matches History Log
+         */
+        function renderSimulatedLog() {
+            const section = document.getElementById('recentMatchesSection');
+            const list = document.getElementById('recentMatchesList');
+            const badge = document.getElementById('simCountBadge');
+
+            if (simulatedMatches.length === 0) {
+                section.classList.add('hidden');
+                return;
+            }
+
+            section.classList.remove('hidden');
+            badge.textContent = `${simulatedMatches.length} Match${simulatedMatches.length > 1 ? 'es' : ''} Added`;
+
+            list.innerHTML = simulatedMatches.map(m => `
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between gap-2">
+                    <div class="flex items-center justify-between text-xs font-bold">
+                        <span>${m.teamA} vs ${m.teamB}</span>
+                        <span class="text-[10px] uppercase px-2 py-0.5 rounded bg-blue-500/10 text-blue-600 dark:text-blue-400">Simulated</span>
+                    </div>
+                    <div class="text-xs text-slate-600 dark:text-slate-300">
+                        ${m.summary}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        /**
+         * Toast Notification Helper
+         */
+        let toastTimeout;
+        function showToast(message, type = 'success') {
+            const banner = document.getElementById('toastBanner');
+            const icon = document.getElementById('toastIcon');
+            const msg = document.getElementById('toastMessage');
+
+            banner.className = 'transform transition-all duration-300 rounded-xl px-4 py-3 text-sm font-medium flex items-center justify-between shadow-lg border';
+            if (type === 'success') {
+                banner.classList.add('bg-emerald-500/10', 'border-emerald-500/30', 'text-emerald-700', 'dark:text-emerald-300');
+                icon.className = 'fa-solid fa-circle-check text-emerald-500';
+            } else {
+                banner.classList.add('bg-blue-500/10', 'border-blue-500/30', 'text-blue-700', 'dark:text-blue-300');
+                icon.className = 'fa-solid fa-circle-info text-blue-500';
+            }
+
+            msg.textContent = message;
+            banner.classList.remove('hidden');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(hideToast, 4500);
+        }
+
+        function hideToast() {
+            document.getElementById('toastBanner').classList.add('hidden');
+        }
+
+        /**
+         * Populate Modal Dropdowns & Sync Labels
+         */
+        function populateModalSelects() {
+            const selectA = document.getElementById('teamASelect');
+            const selectB = document.getElementById('teamBSelect');
+
+            const optionsHtml = INITIAL_TEAMS.map(t => `<option value="${t.id}">${t.name} (${t.shortName})</option>`).join('');
+            selectA.innerHTML = optionsHtml;
+            selectB.innerHTML = optionsHtml;
+
+            // Default distinct teams (e.g., CSK vs RCB)
+            selectA.value = 'CSK';
+            selectB.value = 'RCB';
+            updateModalTeamLabels();
+        }
+
+        function updateModalTeamLabels() {
+            const teamAId = document.getElementById('teamASelect').value;
+            const teamBId = document.getElementById('teamBSelect').value;
+            document.getElementById('teamALabel').textContent = `${teamAId} Innings (Batting 1st)`;
+            document.getElementById('teamBLabel').textContent = `${teamBId} Innings (Chasing)`;
+        }
+
+        /**
+         * Handle Match Simulation Submission & ICC NRR Recalculation
+         */
+        function handleSimulateSubmit(e) {
+            e.preventDefault();
+            const errorBox = document.getElementById('modalError');
+            errorBox.classList.add('hidden');
+
+            const teamAId = document.getElementById('teamASelect').value;
+            const teamBId = document.getElementById('teamBSelect').value;
+
+            if (teamAId === teamBId) {
+                errorBox.textContent = 'Please select two different IPL franchises.';
+                errorBox.classList.remove('hidden');
+                return;
+            }
+
+            const outcomeType = document.querySelector('input[name="outcomeType"]:checked').value;
+            const teamA = teams.find(t => t.id === teamAId);
+            const teamB = teams.find(t => t.id === teamBId);
+
+            if (outcomeType === 'nr') {
+                // Washout / No Result: 1 point each, no NRR change
+                teamA.matches += 1;
+                teamA.nr += 1;
+                teamA.form.push('NR');
+
+                teamB.matches += 1;
+                teamB.nr += 1;
+                teamB.form.push('NR');
+
+                simulatedMatches.unshift({
+                    teamA: teamAId,
+                    teamB: teamBId,
+                    summary: 'Match abandoned due to rain — 1 point shared each.'
+                });
+
+                closeSimulatorModal();
+                renderTable();
+                renderSimulatedLog();
+                showToast(`Match between ${teamAId} and ${teamBId} recorded as No Result (+1 Pt each).`);
+                return;
+            }
+
+            // Completed Match Validation
+            const runsA = parseInt(document.getElementById('teamARuns').value, 10);
+            const runsB = parseInt(document.getElementById('teamBRuns').value, 10);
+            const rawOversA = parseFloat(document.getElementById('teamAOvers').value);
+            const rawOversB = parseFloat(document.getElementById('teamBOvers').value);
+            const allOutA = document.getElementById('teamAAllOut').checked;
+            const allOutB = document.getElementById('teamBAllOut').checked;
+
+            const decOversA = cricketOversToDecimal(rawOversA);
+            const decOversB = cricketOversToDecimal(rawOversB);
+
+            if (decOversA === null || decOversB === null || rawOversA > 20 || rawOversB > 20) {
+                errorBox.textContent = 'Invalid overs entered. Use cricket format between 0.1 and 20.0 (balls .0 to .5).';
+                errorBox.classList.remove('hidden');
+                return;
+            }
+
+            if (runsA === runsB) {
+                errorBox.textContent = 'Scores are level! Please adjust runs to reflect a Super Over winner or choose No Result.';
+                errorBox.classList.remove('hidden');
+                return;
+            }
+
+            // Per ICC T20 NRR Rules: If a team is bowled out, their overs faced count as full 20.0 overs
+            const effectiveOversA = allOutA ? 20.0 : decOversA;
+            const effectiveOversB = allOutB ? 20.0 : decOversB;
+
+            // Update cumulative runs & overs
+            teamA.matches += 1;
+            teamA.runsFor += runsA;
+            teamA.oversFor += effectiveOversA;
+            teamA.runsAgainst += runsB;
+            teamA.oversAgainst += effectiveOversB;
+
+            teamB.matches += 1;
+            teamB.runsFor += runsB;
+            teamB.oversFor += effectiveOversB;
+            teamB.runsAgainst += runsA;
+            teamB.oversAgainst += effectiveOversA;
+
+            let summaryText = '';
+            if (runsA > runsB) {
+                teamA.wins += 1;
+                teamA.form.push('W');
+                teamB.losses += 1;
+                teamB.form.push('L');
+                summaryText = `${teamAId} (${runsA}) beat ${teamBId} (${runsB}) by ${runsA - runsB} runs.`;
+            } else {
+                teamB.wins += 1;
+                teamB.form.push('W');
+                teamA.losses += 1;
+                teamA.form.push('L');
+                summaryText = `${teamBId} (${runsB}/${rawOversB} ov) chased down ${teamAId} (${runsA}).`;
+            }
+
+            simulatedMatches.unshift({
+                teamA: teamAId,
+                teamB: teamBId,
+                summary: summaryText
+            });
+
+            closeSimulatorModal();
+            renderTable();
+            renderSimulatedLog();
+            showToast(`Updated! ${summaryText} NRR & standings recalculated.`);
+        }
+
+        // Modal Open / Close Controls
+        function openSimulatorModal() {
+            const modal = document.getElementById('simulatorModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSimulatorModal() {
+            const modal = document.getElementById('simulatorModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.getElementById('modalError').classList.add('hidden');
+        }
+
+        // Sort Helper for clickable table headers
+        function setSort(sortKey) {
+            currentSort = sortKey;
+            document.getElementById('sortSelect').value = sortKey;
+            renderTable();
+        }
+
+        // Initialize Application & Bind Events
+        window.addEventListener('DOMContentLoaded', () => {
+            teams = cloneInitialTeams();
+            populateModalSelects();
+            renderTable();
+
+            // Search Input
+            const searchInput = document.getElementById('searchInput');
+            const clearSearchBtn = document.getElementById('clearSearchBtn');
+            searchInput.addEventListener('input', (e) => {
+                searchQuery = e.target.value;
+                clearSearchBtn.classList.toggle('hidden', searchQuery.length === 0);
+                renderTable();
+            });
+            clearSearchBtn.addEventListener('click', () => {
+                searchQuery = '';
+                searchInput.value = '';
+                clearSearchBtn.classList.add('hidden');
+                renderTable();
+            });
+
+            // Qualification Filter Tabs
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-btn').forEach(b => {
+                        b.classList.remove('active', 'bg-white', 'dark:bg-slate-800', 'text-blue-600', 'dark:text-white', 'shadow-sm');
+                        b.classList.add('text-slate-600', 'dark:text-slate-400');
+                    });
+                    btn.classList.add('active', 'bg-white', 'dark:bg-slate-800', 'text-blue-600', 'dark:text-white', 'shadow-sm');
+                    btn.classList.remove('text-slate-600', 'dark:text-slate-400');
+
+                    currentFilter = btn.dataset.filter;
+                    renderTable();
+                });
+            });
+
+            // Sort Dropdown
+            document.getElementById('sortSelect').addEventListener('change', (e) => {
+                currentSort = e.target.value;
+                renderTable();
+            });
+
+            // Theme Switcher (Dark / Light Mode)
+            const themeToggleBtn = document.getElementById('themeToggleBtn');
+            const themeIcon = document.getElementById('themeIcon');
+            themeToggleBtn.addEventListener('click', () => {
+                const html = document.documentElement;
+                html.classList.toggle('dark');
+                const isDark = html.classList.contains('dark');
+                themeIcon.className = isDark ? 'fa-solid fa-sun text-sm' : 'fa-solid fa-moon text-sm';
+            });
+
+            // Reset Standings Button
+            document.getElementById('resetTableBtn').addEventListener('click', () => {
+                teams = cloneInitialTeams();
+                simulatedMatches = [];
+                currentFilter = 'all';
+                currentSort = 'default';
+                searchQuery = '';
+                searchInput.value = '';
+                clearSearchBtn.classList.add('hidden');
+                document.getElementById('sortSelect').value = 'default';
+                renderTable();
+                renderSimulatedLog();
+                showToast('Standings reset to official baseline.', 'info');
+            });
+
+            // Modal Events
+            document.getElementById('openSimulatorBtn').addEventListener('click', openSimulatorModal);
+            document.getElementById('closeModalBtn').addEventListener('click', closeSimulatorModal);
+            document.getElementById('cancelModalBtn').addEventListener('click', closeSimulatorModal);
+            document.getElementById('teamASelect').addEventListener('change', updateModalTeamLabels);
+            document.getElementById('teamBSelect').addEventListener('change', updateModalTeamLabels);
+            document.getElementById('simulateForm').addEventListener('submit', handleSimulateSubmit);
+
+            // Toggle Innings Inputs based on Completed vs No Result
+            document.querySelectorAll('input[name="outcomeType"]').forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    const container = document.getElementById('inningsInputsContainer');
+                    container.classList.toggle('hidden', e.target.value === 'nr');
+                });
+            });
+
+            // Close modal on backdrop click
+            document.getElementById('simulatorModal').addEventListener('click', (e) => {
+                if (e.target.id === 'simulatorModal') closeSimulatorModal();
+            });
+        });
+    </script>
+</body>
+</html>
