@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HTML Media & Iframe Practice</title>
+</head>
+<body>
+
+    <h1>Today's HTML Practice</h1>
+
+    <!-- 1. Google Map Address using <iframe> -->
+    <h2>1. Google Map Location</h2>
+    <p>This iframe shows a location on Google Maps (Bhavnagar, Gujarat).</p>
+    <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d59326.86742725369!2d72.1116049!3d21.7644725!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395f5081abb84e2f%3A0xf676d64c6e13716c!2sBhavnagar%2C%20Gujarat!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
+        width="50%" 
+        height="300" 
+        style="border:1px solid black;" 
+        allowfullscreen="" 
+        loading="lazy">
+    </iframe>
+
+    <hr>
+
+    <!-- 2. <video> tag with a poster (image shown before video plays) -->
+    <h2>2. Video with Image (Poster) & Width 50%</h2>
+   <iframe
+  width="50%"
+  height="315"
+  src="https://www.youtube.com/embed/pDFKv81BxFU"
+  title="Spider-Man: Beyond the Spider-Verse - Official Trailer"
+  allowfullscreen>
+</iframe>
+
+    <!-- 4. Audio Tag -->
+    <h2>4. Audio File</h2>
+   <audio controls loop>
+  <source src="nature-birds.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+
+    <hr>
+
+    <!-- 5. PDF File using <iframe> -->
+    <h2>5. PDF File in Iframe</h2>
+    <iframe src="E:\BCA MY DATA\NIVA AI Project\NIVA_AI_Complete_Project_Introduction_and_Quick_Revision-1.pdf" width="50%" height="300" style="border:1px solid black;"></iframe>
+
+    <hr>
+
+    <!-- 6. Word, Excel, and PPT Files using <iframe> -->
+    <h2>6. Word (.docx), Excel (.xlsx), and PPT (.pptx) in Iframe</h2>
+    <p><i>Note: Browsers cannot open Office files directly from your local computer inside an iframe. You must upload them online first and use Microsoft Office Viewer or Google Docs Viewer links.</i></p>
+
+    <h3>Word File (.docx)</h3>
+    <iframe src="E:\downloads\Asp.net Practical Assignment.docx" width="50%" height="300" style="border:1px solid black;"></iframe>
+
+    <h3>Excel File (.xlsx)</h3>
+    <iframe src="E:\important\Downloads\student_marks_sample.xlsx" width="50%" height="300" style="border:1px solid black;"></iframe>
+
+    <h3>PowerPoint File (.pptx)</h3>
+    <iframe src="E:\important\Downloads\HTML Media & Iframes Guide.pptx" width="50%" height="300" style="border:1px solid black;"></iframe>
+
+    <hr>
+
+    <!-- 7. Showing another website using <iframe> -->
+    <h2>7. Another Website in Iframe</h2>
+    <iframe src="https://www.wikipedia.org" width="50%" height="400" style="border:1px solid black;"></iframe>
+
+</body>
+</html>
