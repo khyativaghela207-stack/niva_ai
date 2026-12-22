@@ -1,2 +1,2 @@
-# niva_ai
+# course
 my project
