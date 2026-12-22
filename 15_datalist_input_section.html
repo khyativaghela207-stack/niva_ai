@@ -1,0 +1,25 @@
+<section aria-labelledby="shipping-heading">
+  <h2 id="shipping-heading">Shipping Destination</h2>
+
+  <form action="/checkout" method="post">
+    <label for="city-input">City</label>
+    <input
+      id="city-input"
+      name="city"
+      type="text"
+      list="indian-cities"
+      placeholder="Start typing a city..."
+      autocomplete="off"
+    />
+
+    <datalist id="indian-cities">
+      <option value="Ahmedabad">Gujarat</option>
+      <option value="Bhavnagar">Gujarat</option>
+      <option value="Surat">Gujarat</option>
+      <option value="Mumbai">Maharashtra</option>
+      <option value="Bengaluru">Karnataka</option>
+    </datalist>
+
+    <button type="submit">Continue</button>
+  </form>
+</section>
